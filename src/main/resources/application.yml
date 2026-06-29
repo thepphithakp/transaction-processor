@@ -1,0 +1,37 @@
+spring:
+  application:
+    name: transaction-processor
+  datasource:
+    url: jdbc:h2:mem:transactiondb
+    driverClassName: org.h2.Driver
+    username: sa
+    password: password
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+  h2:
+    console:
+      enabled: true
+
+server:
+  port: 8080
+
+app:
+  payment:
+    api:
+      url: http://localhost:8080/mock/payments/submit
+  scheduler:
+    # Run every 10 minutes
+    cron: "0 */10 * * * *"
+  async:
+    core-pool-size: 10
+    max-pool-size: 50
+    queue-capacity: 1000
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health, metrics
